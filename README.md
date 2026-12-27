@@ -27,7 +27,7 @@
 
 ### リポジトリのクローン
 ```bash
-git clone https://github.com/YOUR_USERNAME/universal-weather-clock.git
+git clone https://github.com/git-kazumi/universal-weather-clock.git
 cd universal-weather-clock
 ```
 
@@ -117,46 +117,63 @@ python clock.py
 
 [Nuitka](https://nuitka.net/) を使用して、単体で動作するexeファイルを作成できます。
 
-### 事前準備
+### 必要なもの
 
-開発用ツールをインストールしておきます。
+- Windows（64bit）
+- Python 3.13（Microsoft Store版は不可）
+- Visual Studio Build Tools（「C++ によるデスクトップ開発」）
 
-```powershell
-pip install -r requirements-dev.txt
-```
-
-Python 3.13 では Nuitka の MinGW64 が使用できないため、**Visual Studio Build Tools**（C++ によるデスクトップ開発）が必要です。
+Python 3.13 では Nuitka の MinGW64 が使用できないため、Visual Studio Build Tools が必要です。未導入の場合は、次のコマンドでインストールできます。
 
 ```powershell
 winget install Microsoft.VisualStudio.2022.BuildTools --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
 ```
 
-### ビルド
+### 手順（PowerShell）
+
+プロジェクトのフォルダで実行します。
 
 ```powershell
+# 仮想環境の作成（作成済みの場合は不要）
+py -V:3.13 -m venv .venv
+
+# 開発用ツール（Nuitka など）を含む依存パッケージのインストール
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+
 # 実行用パッケージの脆弱性チェック（問題がないことを確認してからビルドする）
-pip-audit -r requirements.txt
+.\.venv\Scripts\python.exe -m pip_audit -r requirements.txt
 
 # exeファイルの作成
-python -m nuitka `
+.\.venv\Scripts\python.exe -m nuitka `
   --mode=onefile `
-  --windows-console-mode=disable `
-  --enable-plugin=tk-inter `
   --msvc=latest `
+  --enable-plugins=tk-inter `
+  --windows-console-mode=disable `
+  --python-flag=isolated `
+  --deployment `
   --output-dir=build `
   --output-filename=UniversalWeatherClock.exe `
   --onefile-tempdir-spec="{CACHE_DIR}/UniversalWeatherClock/{VERSION}" `
-  --product-name="Universal Weather Clock" `
+  --product-name="UniversalWeatherClock" `
+  --file-description="UniversalWeatherClock" `
+  --company-name="ohsugi kazumi" `
+  --copyright="(C) 2026 ohsugi kazumi" `
   --file-version=1.3.0 `
   --product-version=1.3.0 `
-  --assume-yes-for-downloads `
   --remove-output `
   clock.py
 ```
 
 `build\UniversalWeatherClock.exe` が作成されます。
 
-> ⚠️ `--file-version` / `--product-version` はリリースごとに必ず更新してください。展開先フォルダがバージョンごとに分かれているため、更新しないと古いファイルが使われる場合があります。
+> ⚠️ `--file-version` / `--product-version`（および下の補足にある展開先のバージョン）はリリースごとに必ず更新してください。展開先フォルダがバージョンごとに分かれているため、更新しないと古いファイルが使われる場合があります。
+
+### 補足
+
+- 初回は、ビルドに必要なツールのダウンロード確認が出ることがあります。内容を確認して承認してください。
+- ビルドしたexeには署名がないため、Windowsやウイルス対策ソフトが警告する場合があります。
+- 展開先は `%LOCALAPPDATA%\UniversalWeatherClock\1.3.0` です。過去のバージョンのフォルダも残るため、アンインストール時は `%LOCALAPPDATA%\UniversalWeatherClock` を削除してください。
+- 起動に失敗する場合は、`--deployment` と `--windows-console-mode=disable` を外すと原因を調べやすくなります。
 
 ## 動作仕様
 
@@ -356,11 +373,13 @@ response = requests.get(..., timeout=15)  # 15秒に延長
 
 ### exe作成時に「cannot locate suitable C compiler」と表示される
 
-Python 3.13 では MinGW64 が使用できません。「[exeファイルの作成（Windows）](#exeファイルの作成windows)」の事前準備に従って Visual Studio Build Tools をインストールし、`--msvc=latest` を指定してください。
+Python 3.13 では MinGW64 が使用できません。「[exeファイルの作成（Windows）](#exeファイルの作成windows)」の「必要なもの」に従って Visual Studio Build Tools をインストールし、`--msvc=latest` を指定してください。
 
-## 貢献
+## サポートについて
 
-バグ報告や機能提案はIssuesセクションにお願いします。
+本ソフトウェアは個人で作成し、現状のまま公開しているものです。不具合の修正、機能追加、ご質問への回答などのサポートは行っていません。あらかじめご了承ください。
+
+MIT License の範囲で、フォークして自由に修正・改良してご利用いただけます。
 
 ## 更新履歴
 
