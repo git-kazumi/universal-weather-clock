@@ -1,7 +1,7 @@
 # Universal Weather Clock
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)
+![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B%20(tested%203.13)-blue.svg)
 
 シンプルで視認性の高い天気予報・地震情報付きデスクトップ時計アプリケーション。IPアドレスから自動的に現在地を特定し、リアルタイムで気象情報と最新地震情報を表示します。
@@ -158,8 +158,8 @@ py -V:3.13 -m venv .venv
   --file-description="UniversalWeatherClock" `
   --company-name="ohsugi kazumi" `
   --copyright="(C) 2026 ohsugi kazumi" `
-  --file-version=1.3.0 `
-  --product-version=1.3.0 `
+  --file-version=1.3.1 `
+  --product-version=1.3.1 `
   --remove-output `
   clock.py
 ```
@@ -172,7 +172,7 @@ py -V:3.13 -m venv .venv
 
 - 初回は、ビルドに必要なツールのダウンロード確認が出ることがあります。内容を確認して承認してください。
 - ビルドしたexeには署名がないため、Windowsやウイルス対策ソフトが警告する場合があります。
-- 展開先は `%LOCALAPPDATA%\UniversalWeatherClock\1.3.0` です。過去のバージョンのフォルダも残るため、アンインストール時は `%LOCALAPPDATA%\UniversalWeatherClock` を削除してください。
+- 展開先は `%LOCALAPPDATA%\UniversalWeatherClock\1.3.1` です。過去のバージョンのフォルダも残るため、アンインストール時は `%LOCALAPPDATA%\UniversalWeatherClock` を削除してください。
 - 起動に失敗する場合は、`--deployment` と `--windows-console-mode=disable` を外すと原因を調べやすくなります。
 
 ## 動作仕様
@@ -383,6 +383,10 @@ MIT License の範囲で、フォークして自由に修正・改良してご�
 
 ## 更新履歴
 
+### v1.3.1 (2027-01-01)
+- certifi を 2026.11.20 に更新（ソースコードの変更なし）
+- 更新した依存パッケージを含めてexeファイルを再作成
+
 ### v1.3.0 (2026-11-15)
 - 天気情報の取得に失敗した場合の表示を、「データ取得エラー」から「天気情報を取得できませんでした」というお知らせ風の表記に変更（淡いオレンジ色で表示）
 - 取得失敗時、ステータス行に次回再試行時刻を表示するよう改善（「情報更新: 失敗 (次回再試行 HH:MM)」）
@@ -431,4 +435,4 @@ MIT License の範囲で、フォークして自由に修正・改良してご�
 
 ---
 
-**最終更新**: 2026年11月
+**最終更新**: 2027年1月
